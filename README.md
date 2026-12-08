@@ -30,10 +30,19 @@ Re-seed any time with `npm run seed`.
 | ------------------- | ---------------------------------------- |
 | `npm run dev`       | Start API + web with hot reload          |
 | `npm run seed`      | Rebuild the SQLite database from scratch |
-| `npm test`          | Vitest across all workspaces             |
+| `npm test`          | Vitest across all workspaces (see below) |
 | `npm run typecheck` | `tsc --noEmit` across all workspaces     |
 | `npm run lint`      | ESLint                                   |
 | `npm run format`    | Prettier                                 |
+
+### Running the tests
+
+Root `npm test` currently exits 1: `apps/api` passes, then `apps/web` stops with `No test files found` because the web
+app has no tests yet. Run the API suite on its own:
+
+```bash
+npm test -w apps/api
+```
 
 ## Demo data
 
